@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Text Preprocessor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>NLP Text Preprocessor</h1>
+                <p>Process Arabic and English text with advanced NLP techniques</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <form id="preprocessForm" class="form">
+                    <!-- Language Selection -->
+                    <div class="form-group">
+                        <label for="language">Select Language</label>
+                        <div class="language-buttons">
+                            <button type="button" class="lang-btn active" data-lang="en">
+                                <span class="flag">🇺🇸</span> English
+                            </button>
+                            <button type="button" class="lang-btn" data-lang="ar">
+                                <span class="flag">🇸🇦</span> العربية
+                            </button>
+                        </div>
+                        <input type="hidden" id="language" name="language" value="en">
+                    </div>
+
+                    <!-- Text Input -->
+                    <div class="form-group">
+                        <label for="text">Enter Your Text</label>
+                        <textarea 
+                            id="text" 
+                            name="text" 
+                            placeholder="Paste your text here..."
+                            rows="6"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Processing Options -->
+                    <div class="options-grid">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="removeStopwords" name="remove_stopwords" checked>
+                            <label for="removeStopwords">Remove Stopwords</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lemmatize" name="lemmatize" checked>
+                            <label for="lemmatize">Lemmatization</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="stemming" name="stemming">
+                            <label for="stemming">Stemming</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="removePunctuation" name="remove_punctuation" checked>
+                            <label for="removePunctuation">Remove Punctuation</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="removeNumbers" name="remove_numbers" checked>
+                            <label for="removeNumbers">Remove Numbers</label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit">
+                        <span>Process Text</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section hidden">
+                <div class="card results-card">
+                    <h2>Processing Results</h2>
+                    
+                    <div class="result-item">
+                        <h3>Original Text</h3>
+                        <div class="result-content" id="originalText"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <h3>Processed Text</h3>
+                        <div class="result-content" id="processedText"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <h3>Steps Applied</h3>
+                        <div class="steps-container" id="stepsApplied"></div>
+                    </div>
+
+                    <button class="btn-copy" onclick="copyResults()">📋 Copy Processed Text</button>
+                    <button class="btn-new" onclick="resetForm()">➕ Process Another Text</button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Processing your text...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Multilingual Text Preprocessor | Powered by FastAPI & NLP</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
