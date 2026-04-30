@@ -6,7 +6,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Download NLTK data at build time
-RUN python -m nltk.downloader stopwords punkt wordnet
+RUN python -m nltk.downloader stopwords punkt_tab wordnet
 
 COPY . .
 

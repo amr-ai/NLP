@@ -23,12 +23,12 @@ A powerful FastAPI-based web application for preprocessing multilingual text (En
 
 1. **Build the Docker image**:
    ```bash
-   docker build -t nlp-preprocessor .
+   docker build -t multilingual-nlp .
    ```
 
 2. **Run the container**:
    ```bash
-   docker run -p 8000:8000 nlp-preprocessor
+   docker run -p 8000:8000 multilingual-nlp
    ```
 
 3. **Open your browser** and visit `http://localhost:8000`
