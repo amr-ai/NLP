@@ -24,4 +24,4 @@ if os.path.exists(static_dir):
 
 @app.get("/")
 async def root():
-    return FileResponse(os.path.join(static_dir, "index.html"))
+    return FileResponse(os.path.join(static_dir, "src/static/index.html"))
